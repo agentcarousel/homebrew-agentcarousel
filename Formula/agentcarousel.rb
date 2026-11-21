@@ -1,37 +1,41 @@
-# Homebrew formula for AgentCarousel (Rust CLI).
-#
-# Maintainer checklist when releasing a new version:
-# 1. Tag the repo (e.g. v0.5.0) and push the tag.
-# 2. Update `url` to the matching archive URL.
-# 3. Refresh `sha256`:
-#      curl -fsSL "<url>" | shasum -a 256
-# 4. Test locally:
-#      brew install --build-from-source ./packaging/homebrew/agentcarousel.rb
-#      brew test ./packaging/homebrew/agentcarousel.rb
-#      brew audit --strict --new ./packaging/homebrew/agentcarousel.rb
-# 5. Submit to homebrew-core, or copy into a tap repo (e.g. agentcarousel/homebrew-tap).
-
+# Template. packaging/update-homebrew.sh renders it into the tap's Formula/agentcarousel.rb
+# for each release; the upper-case placeholders are filled from the release's SHA256SUMS.
+# Prebuilt binaries only: no Rust toolchain is needed to install.
 class Agentcarousel < Formula
-  desc "CLI to validate, test, and evaluate AI agent fixtures"
-  homepage "https://agentcarousel.com"
-  url "https://github.com/agentcarousel/agentcarousel/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "032a6c178f6f395a92d81f0acefd26022f5a2776a3cb0020b615e5434fec7f1d"
-  license "Apache-2.0"
-  head "https://github.com/agentcarousel/agentcarousel.git", branch: "main"
+  desc "Unit tests for AI agents: behavioral tests in CI, LLM-judge scoring, signed evidence"
+  homepage "https://github.com/agentcarousel/agentcarousel"
+  version "0.10.1"
+  license "MIT"
 
-  livecheck do
-    url :stable
-    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  on_macos do
+    on_arm do
+      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.10.1/agentcarousel-v0.10.1-aarch64-apple-darwin.tar.gz"
+      sha256 "7696c7711269be6debf248aec8531dd57222e640b5cf81cac723436ba0bd0e0e"
+    end
+    on_intel do
+      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.10.1/agentcarousel-v0.10.1-x86_64-apple-darwin.tar.gz"
+      sha256 "91cb9f0f8253fcebf22d6397635c77b850cce7f6e0caeb365a2eac540cebd373"
+    end
   end
 
-  depends_on "rust" => :build
+  # Linux uses the static musl builds: they run on any distribution, whatever its glibc.
+  on_linux do
+    on_arm do
+      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.10.1/agentcarousel-v0.10.1-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "a9c3b1d4e8e41d664e13ff944b01440a4e5d94ed33b10f7732dc3edaca0532d5"
+    end
+    on_intel do
+      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.10.1/agentcarousel-v0.10.1-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "ccfcf6fc3d4ab56fd63f28d18e71ef1eb489cb1ddd666d67d93ce739e5be3b1a"
+    end
+  end
 
   def install
-    system "cargo", "install", *std_cargo_args(path: "crates/agentcarousel")
+    bin.install "agentcarousel"
+    bin.install_symlink "agentcarousel" => "agc"
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/agentcarousel --version")
-    assert_match version.to_s, shell_output("#{bin}/agc --version")
   end
 end

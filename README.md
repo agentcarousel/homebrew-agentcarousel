@@ -5,7 +5,7 @@ Homebrew tap for the [AgentCarousel](https://github.com/agentcarousel/agentcarou
 ## Install
 
 ```bash
-brew tap agentcarousel/tap
+brew tap agentcarousel/agentcarousel
 brew install agentcarousel
 ```
 

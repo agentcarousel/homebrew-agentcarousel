@@ -4,38 +4,38 @@
 class Agentcarousel < Formula
   desc "Unit tests for AI agents: behavioral tests in CI, LLM-judge scoring, signed evidence"
   homepage "https://github.com/agentcarousel/agentcarousel"
-  version "0.12.0"
+  version "0.13.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.12.0/agentcarousel-v0.12.0-aarch64-apple-darwin.tar.gz"
-      sha256 "0e1470a16bf45916a2c351a8ef3e23ed173d0d61d802482d70b4e5fdc5ae2785"
+      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.13.0/agentcarousel-v0.13.0-aarch64-apple-darwin.tar.gz"
+      sha256 "9594fd0dd002b87a761e9699835031d6b773a7a5b2a4b2f02b237a71a410871f"
     end
     on_intel do
-      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.12.0/agentcarousel-v0.12.0-x86_64-apple-darwin.tar.gz"
-      sha256 "64a31ae4bfb832d9d10b31b5e0dc47b7b869fa0635555720ce4f4737d45bd107"
+      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.13.0/agentcarousel-v0.13.0-x86_64-apple-darwin.tar.gz"
+      sha256 "6906af195526ca3149756a00bc164cfa3585a6eb17d0bd551b2aa3c73dd453f4"
     end
   end
 
   # Linux uses the static musl builds: they run on any distribution, whatever its glibc.
   on_linux do
     on_arm do
-      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.12.0/agentcarousel-v0.12.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "a85a81603d422404ddad3048d7697d194066646ef8147f28323ca391c26ce677"
+      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.13.0/agentcarousel-v0.13.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "4a7414abb7e961cc66fc6885f62d799177a3930a7e7df0dce7d36f048072731a"
     end
     on_intel do
-      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.12.0/agentcarousel-v0.12.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "dcddb99264d977de35f1f931a1e2087fe557f6cad21885f6ac7ada88f8387a98"
+      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.13.0/agentcarousel-v0.13.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "d913ac14bcd5efe94d3d225a761dd795207ef0a4590b00a7cf3669ab1f7a718a"
     end
   end
 
   def install
-    bin.install "agentcarousel"
-    bin.install_symlink "agentcarousel" => "agc"
+    bin.install "agc"
+    bin.install_symlink "agc" => "agentcarousel"
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/agentcarousel --version")
+    assert_match version.to_s, shell_output("#{bin}/agc --version")
   end
 end

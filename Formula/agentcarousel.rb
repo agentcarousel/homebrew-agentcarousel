@@ -4,29 +4,29 @@
 class Agentcarousel < Formula
   desc "Unit tests for AI agents: behavioral tests in CI, LLM-judge scoring, signed evidence"
   homepage "https://github.com/agentcarousel/agentcarousel"
-  version "0.14.3"
+  version "0.15.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.14.3/agentcarousel-v0.14.3-aarch64-apple-darwin.tar.gz"
-      sha256 "b4fe080f2c103a7c8e45479523f95ad3fb95c893a865dfd397a6dd91b405e757"
+      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.15.0/agentcarousel-v0.15.0-aarch64-apple-darwin.tar.gz"
+      sha256 "2e8cd734c2543e5d9856e26335e15ef508a655e32276d2c768369b7d80734336"
     end
     on_intel do
-      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.14.3/agentcarousel-v0.14.3-x86_64-apple-darwin.tar.gz"
-      sha256 "1b510098c47df29733936429a5857ddb4b6bdae2804579ad7d39c3f2d01718c7"
+      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.15.0/agentcarousel-v0.15.0-x86_64-apple-darwin.tar.gz"
+      sha256 "7dfa6f7cbf435f1ec9c1ef7b7cbea89122123a393ef046e75dadc5e217521ba3"
     end
   end
 
   # Linux uses the static musl builds: they run on any distribution, whatever its glibc.
   on_linux do
     on_arm do
-      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.14.3/agentcarousel-v0.14.3-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "65a657bb5bb8cc5392b35ce76cf96b00ce25361b4ecf0966f1652e5944c95de8"
+      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.15.0/agentcarousel-v0.15.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "49a331bb48741bb1a11e04bc08c5b72b188a68af49dde997798bea76642cf922"
     end
     on_intel do
-      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.14.3/agentcarousel-v0.14.3-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "84576692218e74bc497999c8a4620869242995a1b0c4693e769acc56eede8afb"
+      url "https://github.com/agentcarousel/agentcarousel/releases/download/v0.15.0/agentcarousel-v0.15.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "f85e327b64029596bc85deb6fa4de0e5a85c5dfb2e3fe8f43fdcda5b892e0163"
     end
   end
 
